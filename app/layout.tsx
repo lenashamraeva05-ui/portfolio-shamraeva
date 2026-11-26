@@ -6,6 +6,7 @@ import GitHubPagesPathRestore from "./components/GitHubPagesPathRestore";
 import PortfolioAnalytics from "./components/PortfolioAnalytics";
 import NavigationFeedback from "./components/NavigationFeedback";
 import CursorEnhancement from "./components/CursorEnhancement";
+import InnerSiteFooter from "./components/InnerSiteFooter";
 
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         }).replace(/</g, "\\u003c") }} />
         <NavigationFeedback />
         {children}
+        <InnerSiteFooter />
         <GitHubPagesPathRestore />
         <GlobalGradualBlur />
         <CursorEnhancement />

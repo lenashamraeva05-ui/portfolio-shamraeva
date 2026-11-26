@@ -205,3 +205,85 @@
  .case-process-intro>.responsive-picture { margin-top: 0; }
  .case-return.case-navigation-button { margin-bottom: 28px; }
 }
+
+/* A single screen surface: no decorative frame behind the application. */
+.case-hero-demo { padding: 0; border: 0; background: none; border-radius: 0; }
+.case-hero-simple { padding-top: 0; }
+.case-hero-simple h1 { max-width: 1160px; font-size: clamp(48px,6vw,86px); line-height: 1.04; margin: 8px 0 28px; }
+.case-hero-summary { max-width: 780px; color: #afb1b8; font-size: clamp(19px,2vw,26px); line-height: 1.5; margin: 0 0 48px; }
+.case-process-story { display: block; padding-top: 40px; margin-bottom: 32px; }
+.case-process-story>div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 64px; }
+.case-process-story>.responsive-picture { display: block; margin: 40px auto 0; }
+.case-process-navigation { width: min(1280px,calc(100% - 64px)); margin: 0 auto 64px; padding: 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2d2f36; border-bottom: 1px solid #2d2f36; overflow-x: auto; }
+.case-process-navigation a { color: #b4b7c0; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.case-process-navigation>span { color: #60636d; }
+.case-process-navigation a:hover,.case-process-navigation a:focus-visible { color: white; text-decoration: underline; text-underline-offset: 5px; }
+.case-work-stage { scroll-margin-top: 120px; }
+.case-work-stage+.case-work-stage { margin-top: 64px; }
+/* Restore the complete table toolbar and type icons from the supplied design. */
+.ideas-toolbar { flex-wrap: nowrap; gap: 12px; padding-bottom: 20px; }
+.ideas-toolbar>.ideas-search,.ideas-toolbar>.ideas-search-placeholder { width: min(240px,24%); flex: 0 1 240px; }
+.ideas-toolbar>.ideas-count { margin-left: auto; white-space: nowrap; }
+.ideas-toolbar-menu { position: relative; flex-shrink: 0; }
+.ideas-toolbar-menu>summary { list-style: none; min-height: 44px; }
+.ideas-toolbar-menu>summary::-webkit-details-marker { display: none; }
+.ideas-toolbar-menu[open]>summary { background: #454851; }
+.ideas-settings-button { width: 44px; min-height: 44px; padding: 10px; }
+.ideas-menu-panel { position: absolute; z-index: 15; left: 0; top: calc(100% + 10px); width: 270px; padding: 20px; border: 1px solid #454851; border-radius: 16px; background: #25272d; box-shadow: 0 16px 40px #0008; }
+.ideas-settings-menu .ideas-menu-panel { left: auto; right: 0; }
+.ideas-menu-panel h4 { font-size: 15px; margin: 0 0 16px; }
+.ideas-menu-panel p { color: #a9acb5; font-size: 12px; line-height: 1.6; margin: 0 0 16px; }
+.ideas-menu-panel label { display: block; font-size: 12px; color: #c2c4cb; margin: 0 0 16px; }
+.ideas-toolbar .ideas-menu-panel select { display: block; width: 100%; max-width: none; margin-top: 7px; background: #353840; border-radius: 10px; min-height: 40px; padding: 10px; }
+.ideas-filter-indicator { width: 6px; height: 6px; border-radius: 50%; background: #d6d9e1; }
+.ideas-column-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; border: 0; border-radius: 8px; background: none; color: #dddfe6; font: inherit; font-size: 13px; padding: 10px 8px; cursor: pointer; }
+.ideas-column-toggle>span:last-child { color: #a1a5b0; font-size: 11px; }
+.ideas-column-toggle[aria-pressed="false"] { color: #858995; }
+.ideas-column-toggle:hover { background: #393c45; }
+.ideas-menu-panel>.ideas-button { margin-top: 12px; }
+.ideas-row-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ideas-type-icon { flex: 0 0 20px; display: inline-flex; align-items: center; justify-content: center; }
+.ideas-row-name-copy { min-width: 0; flex: 1; }
+.ideas-type-icon img { filter: brightness(1.8) saturate(.65); }
+.ideas-table-panel tr td:first-child,.ideas-table-panel tr td:last-child { border-radius: 0; }
+@media(hover:hover) and (pointer:fine) {
+ .ideas-table-panel tbody tr:hover td:first-child { border-radius: 10px 0 0 10px; }
+ .ideas-table-panel tbody tr:hover td:last-child { border-radius: 0 10px 10px 0; }
+}
+.ideas-table-panel td { height: 72px; padding-block: 16px; }
+.ideas-table-panel th { height: 44px; }
+.ideas-table-panel .ideas-table-scroll { padding-top: 0; }
+.ideas-table-panel table[class*="hide-"] { table-layout: auto; min-width: 780px; }
+.ideas-table-panel table.hide-status :is(th,td):nth-child(2),
+.ideas-table-panel table.hide-pain :is(th,td):nth-child(3),
+.ideas-table-panel table.hide-priority :is(th,td):nth-child(4),
+.ideas-table-panel table.hide-folder :is(th,td):nth-child(5),
+.ideas-table-panel table.hide-confidence :is(th,td):nth-child(6),
+.ideas-table-panel table.hide-evidence :is(th,td):nth-child(7) { display: none; }
+@media(max-width:1000px) {
+ .ideas-toolbar { flex-wrap: wrap; }
+ .ideas-toolbar>.ideas-search,.ideas-toolbar>.ideas-search-placeholder { width: 240px; flex: 1 1 240px; }
+}
+@media(max-width:760px) {
+ .case-hero-simple h1 { font-size: clamp(44px,11.5vw,72px); }
+ .case-hero-summary { font-size: 19px; margin-bottom: 32px; }
+ .case-process-story>div { display: block; }
+ .case-process-story h2 { margin-bottom: 24px; }
+ .case-process-story>.responsive-picture { margin-top: 28px; }
+ .case-process-navigation { width: calc(100% - 44px); justify-content: start; gap: 16px; margin-bottom: 48px; }
+ .case-process-navigation a { font-size: 13px; }
+ .ideas-toolbar { gap: 8px; }
+ .ideas-toolbar>.ideas-search { width: 100%; flex: 1 0 100%; }
+ .ideas-toolbar>.ideas-count { flex: 1; text-align: right; }
+ .ideas-toolbar>.ideas-button { min-height: 40px; padding-inline: 12px; }
+ .ideas-toolbar .ideas-menu-panel { width: min(270px,calc(100vw - 80px)); }
+ .ideas-filter-menu .ideas-menu-panel { left: -4px; }
+ .ideas-settings-menu .ideas-menu-panel { right: -4px; }
+ .ideas-preview .ideas-toolbar { flex-wrap: nowrap; }
+ .ideas-preview .ideas-toolbar>.ideas-search-placeholder { flex: 0 1 240px; }
+}
+
+.ideas-table-panel:has(.ideas-toolbar-menu[open]) { min-height: 520px; }
+
+.ideas-demo .ideas-search input:focus-visible { outline: none; }
+.ideas-type-icon img { filter: grayscale(1) brightness(0) invert(.75); }

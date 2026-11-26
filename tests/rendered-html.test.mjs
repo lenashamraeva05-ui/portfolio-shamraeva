@@ -567,6 +567,9 @@ test("exports the detailed idea case with a homepage entry and local design asse
   for (const chapter of ["compare", "capture", "evidence"]) assert.ok(page.includes(`id="${chapter}"`));
   assert.match(page, /New idea/);
   assert.match(page, /Hypothesis template/);
+  assert.match(page, /Table settings/);
+  assert.match(page, /ideas-type-icon/);
+  assert.doesNotMatch(page, /type="checkbox"/);
   assert.match(page, /id="case-process-title"/);
   assert.doesNotMatch(page, /class="case-eyebrow"/);
   assert.doesNotMatch(page, /[А-Яа-яЁё]/);
@@ -577,4 +580,14 @@ test("exports the detailed idea case with a homepage entry and local design asse
   const assets = [...page.matchAll(/src="(\/case-ideas\/[^"?]+)"/g)].map(m => m[1]);
   assert.ok(assets.length > 0);
   for (const src of new Set(assets)) assert.ok((await stat(new URL(`../dist/client${src}`, import.meta.url))).size > 0);
+});
+
+
+test("uses one compact shared footer on each inner page", async () => {
+  for (const route of ["/about", "/resume", "/blog", "/work/ideas"]) {
+    const html = await render(route);
+    assert.equal((html.match(/class="portfolio-inner-footer"/g) ?? []).length, 1, route);
+    assert.match(html, /aria-label="Footer navigation"/);
+    assert.doesNotMatch(html, /class="case-outro"|class="inner-footer"/);
+  }
 });

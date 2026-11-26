@@ -1,21 +1,90 @@
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "@/components/ResponsiveImage";
 import PortfolioHeader from "../../components/PortfolioHeader";
 import Link from "../../components/StaticLink";
 import IdeasDemo from "../../components/IdeasDemo";
 import "../../components/IdeasCase.css";
-export const metadata:Metadata={title:"From research to a clearer next step — Helen Shamraeva",description:"A product design case study exploring idea creation, evidence and prioritisation in Zernote."};
-export default function IdeasCasePage(){return <main className="ideas-case-page" id="main-content" tabIndex={-1}>
-<PortfolioHeader/>
-<header className="ideas-case-hero"><Link href="/#featured-case-title" className="case-return case-navigation-button"><ArrowLeft size={18} aria-hidden="true"/>Back to work</Link><div className="case-context-badges"><span className="case-context-badge">Zernote</span><span className="case-context-badge">Ideas & hypotheses</span></div><h1>From research<br/>to a clearer<br/><em>next step.</em></h1><div className="ideas-case-hero-bottom"><p>Designing a place where ideas can be captured, questioned and connected to evidence.</p><span>Product structure<br/>Interaction design<br/>Interface design</span></div></header>
-<section className="case-process-intro" aria-labelledby="case-process-title"><h2 id="case-process-title">A clearer next step.<br/><em>Designed step by step.</em></h2><p>I design functional products step by step, even when things get complex. Here, I brought that approach to one connected workflow: capture an idea, compare it with others and examine the evidence behind it.</p><Image src="/process-diagram.webp" alt="Design process: Define, Research, Develop, Measure and Refine" width={2170} height={725} sizes="(max-width:760px) 90vw, 800px"/></section>
-<div className="case-wide case-hero-demo"><IdeasDemo preview/></div>
-<section className="case-editorial"><div><h2>An idea is a starting point.<br/><em>Evidence moves it forward.</em></h2><p>Research creates possibilities. A team still needs a way to turn those possibilities into ideas it can compare, investigate and act on.</p><p>This feature brings the idea list, creation flow and evidence detail into one connected workflow. The screens shown here reinterpret the original layouts in my current visual language: neutral dark surfaces, softer shapes and a quieter hierarchy.</p></div></section>
-<nav className="case-chapters-nav" aria-label="Case study chapters"><a href="#compare">Compare ideas</a><a href="#capture">Capture a thought</a><a href="#evidence">Question the evidence</a></nav>
-<section className="case-chapter" id="compare"><div className="case-editorial"><div><h2>Make the next decision<br/><em>easier to see.</em></h2><p>The table places each idea alongside its status, pain, priority, folder, confidence and evidence. The name remains the entry point; the supporting columns help compare what is known.</p><p>Search and status filtering narrow the list. Sorting priority changes the order without hiding the context behind each idea.</p></div></div><figure className="case-wide"><IdeasDemo/><figcaption>Explore the table: search, filter, sort by priority or open an idea.</figcaption></figure><div className="case-decisions"><article><span>Structure</span><h3>One shared overview.</h3><p>Keep the idea and its evaluation together, so scanning does not require opening every detail page.</p></article><article><span>Hierarchy</span><h3>Quiet, until it matters.</h3><p>Layered grey surfaces separate tools from content. Confidence and status support the reading order.</p></article><article><span>Interaction</span><h3>A short path to context.</h3><p>An idea name opens its evidence and details, keeping the overview focused on comparison.</p></article></div></section>
-<section className="case-chapter" id="capture"><div className="case-editorial"><div><h2>Give a thought shape.<br/><em>Keep its context close.</em></h2><p>A side panel keeps the table in the background while an idea takes shape. Name, description and folder come first, followed by the proposed solution and its validation signal.</p><p>Assessment is a separate step in the form. An early thought can be captured before pain and priority are fully understood.</p></div></div><figure className="case-wide"><IdeasDemo initialView="create"/><figcaption>Try the creation flow. A new idea opens with an honest “No evidence” state.</figcaption></figure><div className="case-pullquote">A proposed solution and a signal of success belong in the same conversation.</div></section>
-<section className="case-chapter" id="evidence"><div className="case-editorial"><div><h2>Keep the reasoning<br/><em>beside the idea.</em></h2><p>The detail page separates two kinds of information: evidence on the left, structured context on the right. Supporting and contradicting signals remain part of the same view.</p><p>The details follow the logic of a job: when, I want to, so that. This keeps the underlying need visible alongside a possible solution.</p></div></div><figure className="case-wide"><IdeasDemo initialView="detail"/><figcaption>The evidence summaries are illustrative. The layout follows the supplied feature design.</figcaption></figure></section>
-<section className="case-editorial case-reflection"><div><h2>Clarity comes from<br/><em>connected decisions.</em></h2><p>The list supports comparison. The creation panel gives an idea structure. The detail page keeps its reasoning visible. Each screen answers a different question without breaking the path between them.</p><Link className="case-read case-navigation-button" href="/#featured-case-title"><ArrowLeft size={18} aria-hidden="true"/>Back to work</Link></div></section>
-<footer className="case-outro"><h2>Let’s think it through.</h2><a className="case-read" href="https://calendly.com/lena-shamraeva-05/interview-with-elena-shamraeva" target="_blank" rel="noreferrer">Book a conversation <ArrowUpRight size={20} aria-hidden="true"/></a></footer>
-</main>;}
+
+export const metadata: Metadata = {
+  title: "From research to a clearer next step — Helen Shamraeva",
+  description: "How I worked from research signals through exploration, prototypes and discussion to an idea-management workflow for Zernote.",
+};
+
+export default function IdeasCasePage() {
+  return <main className="ideas-case-page" id="main-content" tabIndex={-1}>
+    <PortfolioHeader />
+    <header className="ideas-case-hero case-hero-simple">
+      <Link href="/#featured-case-title" className="case-return case-navigation-button"><ArrowLeft size={18} aria-hidden="true" />Back to work</Link>
+      <h1>From research<br /><em>to a clearer next step.</em></h1>
+      <p className="case-hero-summary">How I worked from early signals to a connected idea-management workflow for Zernote.</p>
+    </header>
+
+    <section className="case-process-intro case-process-story" aria-labelledby="case-process-title">
+      <div><h2 id="case-process-title">The work behind<br /><em>the interface.</em></h2><p>I design functional products step by step, even when things get complex. This case follows the work behind the screens: understanding the signals, exploring the problem, prototyping, questioning the design through research and discussion, and bringing the decisions together.</p></div>
+      <Image src="/process-diagram.webp" alt="Design process: Define, Research, Develop, Measure and Refine" width={2170} height={725} sizes="(max-width:760px) 90vw, 800px" />
+    </section>
+    <nav className="case-process-navigation" aria-label="Case study chapters">
+      <a href="#signals">Signals</a><span aria-hidden="true">→</span><a href="#explore">Explore</a><span aria-hidden="true">→</span><a href="#compare">Prototype</a><span aria-hidden="true">→</span><a href="#research">Research</a><span aria-hidden="true">→</span><a href="#discussion">Discuss</a><span aria-hidden="true">→</span><a href="#result">Result</a>
+    </nav>
+
+    <section className="case-editorial case-work-stage" id="signals"><div>
+      <h2>Start with signals.<br /><em>Find the real question.</em></h2>
+      <p>The starting point was the connection between research and product decisions. An interview can surface a need, a possible solution or a contradiction. Those are different signals, and an idea needs somewhere to keep that context.</p>
+      <p>I framed the feature around a practical question: how can a team capture an idea without losing the reasons for exploring it?</p>
+    </div></section>
+
+    <section className="case-editorial case-work-stage" id="explore"><div>
+      <h2>Understand the problem<br /><em>before arranging the screens.</em></h2>
+      <p>I broke the workflow into three jobs: capture a thought, compare it with other ideas and examine its evidence. That gave each screen a purpose before the visual details were refined.</p>
+      <p>The structure connects an idea to its description, folder, hypothesis, pain, priority and evidence. Jobs To Be Done fields keep the user’s context separate from a proposed solution.</p>
+    </div></section>
+
+    <section className="case-chapter" id="compare">
+      <div className="case-editorial"><div>
+        <h2>Make the thinking<br /><em>tangible in a prototype.</em></h2>
+        <p>I explored the overview as a table so that ideas could be compared in one place. Names and idea types lead the scan; status, pain, priority, confidence and evidence support the next decision.</p>
+        <p>Filters narrow the question. Table settings let the team choose the context it needs. Opening an idea leads to its evidence without making the overview carry every detail.</p>
+      </div></div>
+      <figure className="case-wide"><IdeasDemo /><figcaption>Explore the prototype: filter the list, change visible columns, edit priority or open an idea.</figcaption></figure>
+    </section>
+
+    <section className="case-editorial case-work-stage" id="research"><div>
+      <h2>Take the prototype<br /><em>back to research.</em></h2>
+      <p>The research questions follow the workflow: is the idea clear enough to understand, can its evidence be found, and does the assessment help a team decide what to investigate next?</p>
+      <p>Supporting and contradicting signals stay separate. Confidence belongs beside the evidence, while an idea with no evidence can remain visible without appearing validated.</p>
+    </div></section>
+
+    <section className="case-chapter" id="evidence">
+      <div className="case-editorial"><div>
+        <h2>Keep the evidence<br /><em>close to the decision.</em></h2>
+        <p>The detail view brings the hypothesis, supporting material and assessment together. Evidence is the main content; structured context stays in a quieter side column.</p>
+        <p>This is where a team can move beyond a score and inspect the reasoning behind an idea.</p>
+      </div></div>
+      <figure className="case-wide"><IdeasDemo initialView="detail" /><figcaption>Idea detail: evidence on one side, user context and assessment on the other. The summaries shown are illustrative.</figcaption></figure>
+    </section>
+
+    <section className="case-editorial case-work-stage" id="discussion"><div>
+      <h2>Discuss the choices.<br /><em>Refine the details.</em></h2>
+      <p>The prototype gives discussions something concrete to work with: what needs to be visible while comparing ideas, which fields help formulate a hypothesis and what should happen when there is no evidence yet.</p>
+      <p>The detailed layouts specify the smaller decisions too: full-text tooltips, editable priority, sorting, filtering, column visibility and the relationship between the table and the creation panel.</p>
+    </div></section>
+
+    <section className="case-chapter" id="capture">
+      <div className="case-editorial"><div>
+        <h2>Capture an idea.<br /><em>Leave room to learn.</em></h2>
+        <p>The side panel keeps the list in context. It starts with a name and description, then separates the proposed solution from the signal that would support it.</p>
+        <p>An idea can be created before its assessment is complete. It starts with no evidence, ready for research rather than presented as a proven answer.</p>
+      </div></div>
+      <figure className="case-wide"><IdeasDemo initialView="create" /><figcaption>Try creating an idea. Its details keep the proposed solution and validation signal together.</figcaption></figure>
+    </section>
+
+    <section className="case-editorial case-reflection case-work-stage" id="result"><div>
+      <h2>One connected workflow.<br /><em>A clearer next step.</em></h2>
+      <p>The result brings capture, comparison and evidence into one feature. Each view answers a different question, while keeping the path between an early signal and a product decision intact.</p>
+      <p>The screens here retain the feature’s structure and interactions, reworked in my current visual style: neutral dark surfaces, rounded controls and colour reserved for meaningful signals.</p>
+      <Link className="case-read case-navigation-button" href="/#featured-case-title"><ArrowLeft size={18} aria-hidden="true" />Back to work</Link>
+    </div></section>
+
+  </main>;
+}
