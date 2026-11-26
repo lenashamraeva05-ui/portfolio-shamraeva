@@ -235,7 +235,7 @@ export default function Home() {
           <HeroBlurText />
           <p className="hero-summary">I make complex products feel clear, useful and human.</p>
           <div className="hero-actions">
-            <a className="talk-pill" href="https://calendly.com/lena-shamraeva-05/30min" target="_blank" rel="noreferrer">
+            <a className="talk-pill" href="https://calendly.com/lena-shamraeva-05/interview-with-elena-shamraeva" target="_blank" rel="noreferrer">
               <span className="hero-avatar" aria-hidden="true" />
               <span className="talk-hover-amp" aria-hidden="true">&amp;</span>
               <span className="talk-hover-you" aria-hidden="true">You</span>
@@ -372,7 +372,7 @@ export default function Home() {
             </a>
           </SpotlightCard>
           <SpotlightCard className="custom-spotlight-card" spotlightColor="rgba(255, 255, 255, 0.2)">
-            <a href="https://calendly.com/lena-shamraeva-05/30min" target="_blank" rel="noreferrer" aria-label="Book time on Calendly">
+            <a href="https://calendly.com/lena-shamraeva-05/interview-with-elena-shamraeva" target="_blank" rel="noreferrer" aria-label="Book time on Calendly">
               <i className="contact-icon contact-icon-calendar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.3 8.9a4.5 4.5 0 1 0 0 6.2"/></svg></i><span>Calendly</span>
             </a>
           </SpotlightCard>

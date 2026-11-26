@@ -194,7 +194,7 @@ export default function ResumePage() {
         </div>
         <nav className="resume-profile-links" aria-label="Professional links">
           <a href="https://www.linkedin.com/in/elena-shamraeva-a73464393/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://calendly.com/lena-shamraeva-05/30min" target="_blank" rel="noreferrer">Calendly</a>
+          <a href="https://calendly.com/lena-shamraeva-05/interview-with-elena-shamraeva" target="_blank" rel="noreferrer">Calendly</a>
           <a href="https://wa.me/447956042838" target="_blank" rel="noreferrer">WhatsApp</a>
           <a href="https://t.me/ftr0ys_emmm" target="_blank" rel="noreferrer">Telegram</a>
         </nav>

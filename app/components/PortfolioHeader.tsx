@@ -119,7 +119,7 @@ export default function PortfolioHeader() {
               <span>Let&apos;s chat</span><b aria-hidden="true">↗</b>
             </button>
             <div className="contact-popover" id="contact-options" inert={!contactOpen}>
-              <a href="https://calendly.com/lena-shamraeva-05/30min" target="_blank" rel="noreferrer" onClick={() => setContactOpen(false)}>
+              <a href="https://calendly.com/lena-shamraeva-05/interview-with-elena-shamraeva" target="_blank" rel="noreferrer" onClick={() => setContactOpen(false)}>
                 <i aria-hidden="true">↗</i><span>Book a call</span>
               </a>
               <a href="mailto:lena.shamraeva.05@gmail.com" onClick={() => setContactOpen(false)}>
