@@ -7,13 +7,13 @@ export function SignalArtifacts() {
       <header><MessageSquare size={19} aria-hidden="true"/><span>Support conversations</span></header>
       <h3>A request is not validation.</h3>
       <div className="signal-thread"><span className="signal-avatar" aria-hidden="true">?</span><p>Request to examine<br/><span>Extract JTBD from interview transcripts automatically.</span></p></div>
-      <div className="signal-thread"><CornerDownRight size={18} aria-hidden="true"/><p>Question behind the request<br/><span>Is the difficulty finding the job, structuring it, or reviewing the result?</span></p></div>
+      <div className="signal-thread"><CornerDownRight size={18} aria-hidden="true"/><p>Explore the underlying job<br/><span>Is the difficulty finding the job, structuring it, or reviewing the result?</span></p></div>
       <footer><span className="signal-mini-dot"/>Keep the source linked to the hypothesis.</footer>
     </article>
     <article className="signal-source-card signal-interview-card">
       <header><Mic size={19} aria-hidden="true"/><span>User interviews</span></header>
-      <h3>Check the job behind automation.</h3>
-      <div className="signal-interview-notes"><p>Context<span>Reviewing an interview transcript.</span></p><p>Task<span>Identify the situation, motivation and desired outcome.</span></p><p>Question to investigate<span>Would a generated suggestion help, and how would it be checked?</span></p></div>
+      <h3>Understand the desired progress.</h3>
+      <div className="signal-interview-notes"><p>Context<span>Reviewing an interview transcript.</span></p><p>Task<span>Identify the situation, motivation and desired outcome.</span></p><p>Question to investigate<span>Where does the current workflow fall short of that outcome?</span></p></div>
       <footer><span className="signal-mini-dot"/>Need for synthesis ≠ evidence for automation.</footer>
     </article>
   </figure>;
@@ -30,9 +30,9 @@ export function ExplorationArtifacts() {
   return <figure className="case-wide case-research-artifacts exploration-artifacts" aria-label="Exploration board with questions, connected notes and three interface sketches">
     <div className="exploration-board-top"><span>Structuring idea validation</span><span>Table → creation → idea page</span></div>
     <div className="exploration-notes">
-      <article className="research-sticky"><span>The question</span><p>How can the team evaluate automatic JTBD detection before prioritising it?</p><svg viewBox="0 0 150 12" aria-hidden="true"><path d="M3 7 Q60 1 146 5 M5 10 Q80 5 142 9"/></svg></article>
+      <article className="research-sticky"><span>The question</span><p>Which part of turning interviews into findings needs help?</p><svg viewBox="0 0 150 12" aria-hidden="true"><path d="M3 7 Q60 1 146 5 M5 10 Q80 5 142 9"/></svg></article>
       <ArrowRight className="exploration-connector" size={24} aria-hidden="true"/>
-      <article className="research-sticky sticky-dark"><span>Keep separate</span><p>Job: synthesise interviews.<br/>Proposal: detect JTBD.<br/>Check: review the output.</p></article>
+      <article className="research-sticky sticky-dark"><span>Keep separate</span><p>Situation: review interviews.<br/>Need: reliable findings.<br/>Proposal: detect JTBD.</p></article>
       <ArrowRight className="exploration-connector" size={24} aria-hidden="true"/>
       <article className="research-sticky sticky-light"><span>Bring together</span><p>Table: compare.<br/>Panel: formulate.<br/>Page: examine evidence.</p></article>
     </div>

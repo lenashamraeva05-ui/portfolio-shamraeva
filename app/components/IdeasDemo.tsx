@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useLayoutEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
 import Image from "@/components/ResponsiveImage";
@@ -13,13 +13,37 @@ const initialIdeas:Idea[]=[
 {name:"User motivation",description:"Understand what makes a user take the next step.",status:"No evidence",pain:1,priority:3,folder:"Transcriber",confidence:0,positive:0,negative:0},
 {name:"A clearer research workflow",description:"Keep findings and product ideas connected.",status:"Validated",pain:5,priority:5,folder:"Research",confidence:100,positive:13,negative:2}];
 function Icon({asset,group=0}:{asset:string;group?:number}){return <span className="ideas-icon" aria-hidden="true"><Image src={`/case-ideas/${group}-${asset}.svg`} alt="" loading="eager"/></span>;}
-function Tip({text,children,className=""}:{text:ReactNode;children:ReactNode;className?:string}){
-  const trigger=useRef<HTMLSpanElement>(null), tipId=useId();
-  const [position,setPosition]=useState<{left:number;top:number;above:boolean}|null>(null);
-  const show=()=>{const box=trigger.current?.getBoundingClientRect();if(!box)return;const width=Math.min(296,window.innerWidth-32);setPosition({left:Math.max(16,Math.min(box.left,window.innerWidth-width-16)),top:box.bottom>window.innerHeight-160?box.top-10:box.bottom+10,above:box.bottom>window.innerHeight-160});};
+function Tip({text,children,className="",overflowOnly=false}:{text:ReactNode;children:ReactNode;className?:string;overflowOnly?:boolean}){
+  const trigger=useRef<HTMLSpanElement>(null), tooltip=useRef<HTMLSpanElement>(null), tipId=useId();
+  const [position,setPosition]=useState<{left:number;top:number;above:boolean;arrow:number}|null>(null);
   const isOpen=position!==null;
-  useEffect(()=>{if(!isOpen)return;const close=()=>setPosition(null);const update=()=>{const box=trigger.current?.getBoundingClientRect();if(!box)return;const width=Math.min(296,window.innerWidth-32);setPosition({left:Math.max(16,Math.min(box.left,window.innerWidth-width-16)),top:box.bottom>window.innerHeight-160?box.top-10:box.bottom+10,above:box.bottom>window.innerHeight-160});};const key=(e:KeyboardEvent)=>{if(e.key==="Escape")close();};window.addEventListener("scroll",update,true);window.addEventListener("resize",close);window.addEventListener("keydown",key);return()=>{window.removeEventListener("scroll",update,true);window.removeEventListener("resize",close);window.removeEventListener("keydown",key);};},[isOpen]);
-  return <span ref={trigger} className={`ideas-tip-trigger ${className}`} onPointerEnter={e=>{if(e.pointerType!=="touch")show();}} onPointerLeave={()=>setPosition(null)} onFocus={show} onBlur={()=>setPosition(null)} aria-describedby={position?tipId:undefined}>{children}{position&&createPortal(<span className={`ideas-tooltip ${position.above?"is-above":""}`} id={tipId} role="tooltip" style={{left:position.left,top:position.top}}><span className="ideas-tooltip-beak"><Image src="/case-ideas/tooltip-beak.svg" alt="" loading="eager"/></span>{text}</span>,document.body)}</span>;
+  const show=()=>{
+    const element=trigger.current, content=element?.firstElementChild;
+    if(!element)return;
+    if(overflowOnly&&content&&content.scrollWidth<=content.clientWidth&&content.scrollHeight<=content.clientHeight)return;
+    const box=element.getBoundingClientRect();
+    setPosition({left:Math.max(12,box.left),top:box.bottom+10,above:false,arrow:20});
+  };
+  useLayoutEffect(()=>{
+    if(!isOpen)return;
+    const close=()=>setPosition(null);
+    const update=()=>{
+      const anchor=trigger.current, bubble=tooltip.current;
+      if(!anchor||!bubble)return;
+      const box=anchor.getBoundingClientRect();
+      if(box.bottom<0||box.top>window.innerHeight){close();return;}
+      const width=bubble.offsetWidth,height=bubble.offsetHeight;
+      const target=box.left+Math.min(box.width/2,80);
+      const left=Math.max(12,Math.min(target-width/2,window.innerWidth-width-12));
+      const above=box.bottom+height+10>window.innerHeight-12&&box.top>height+22;
+      setPosition({left,top:above?box.top-10:box.bottom+10,above,arrow:Math.max(16,Math.min(target-left,width-16))});
+    };
+    update();
+    const key=(event:KeyboardEvent)=>{if(event.key==="Escape")close();};
+    window.addEventListener("scroll",update,true);window.addEventListener("resize",update);window.addEventListener("keydown",key);
+    return()=>{window.removeEventListener("scroll",update,true);window.removeEventListener("resize",update);window.removeEventListener("keydown",key);};
+  },[isOpen]);
+  return <span ref={trigger} className={`ideas-tip-trigger ${className}`} onPointerEnter={e=>{if(e.pointerType!=="touch")show();}} onPointerLeave={()=>setPosition(null)} onFocus={show} onBlur={()=>setPosition(null)} aria-describedby={position?tipId:undefined}>{children}{position&&createPortal(<span ref={tooltip} className={`ideas-tooltip ${position.above?"is-above":""}`} id={tipId} role="tooltip" style={{left:position.left,top:position.top}}><span className="ideas-tooltip-beak" style={{left:position.arrow}} aria-hidden="true"/>{text}</span>,document.body)}</span>;
 }
 function downloadIdeas(ideas:Idea[]){const csv=["Idea,Status,Pain,Priority,Confidence",...ideas.map(i=>[i.name,i.status,i.pain,i.priority,i.confidence].map(v=>`"${String(v).replaceAll('"','""')}"`).join(","))].join("\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="ideas.csv";a.click();URL.revokeObjectURL(url);}
 export default function IdeasDemo({initialView="table",preview=false}:{initialView?:"table"|"create"|"detail";preview?:boolean}){
@@ -30,7 +54,7 @@ return <div className={`ideas-demo ${preview?"ideas-preview":""}`}>
 <div className="ideas-appbar"><span className="ideas-logo"><Image src="/case-ideas/0-imgDarkLogoNoSmile.svg" alt="Zernote" loading="eager"/></span><span className="ideas-nav-muted">Research</span><span className="ideas-nav-active">Ideas</span><span className="ideas-account">Workspace <span className="ideas-avatar">H</span></span></div>
 <div className="ideas-workspace" inert={view==="create"&&!preview}>{view==="detail"?<>
 <button className="ideas-back" onClick={()=>setView("table")}>Ideas / {selected.name}</button>
-<section className="ideas-panel ideas-detail-heading"><div><Tip className="ideas-detail-name" text={selected.name}><h3 tabIndex={0}>{selected.name}</h3></Tip><Tip className="ideas-detail-description" text={selected.description}><p tabIndex={0}>{selected.description}</p></Tip><span className={`ideas-badge ${selected.status==="Validated"?"is-positive":selected.status==="Refuted"?"is-negative":""}`}>{selected.status}</span></div><button className="ideas-button" onClick={()=>downloadIdeas([selected])}><Icon asset="imgIcon1"/>Export</button></section>
+<section className="ideas-panel ideas-detail-heading"><div><Tip className="ideas-detail-name" overflowOnly text={selected.name}><h3 tabIndex={0}>{selected.name}</h3></Tip><Tip className="ideas-detail-description" overflowOnly text={selected.description}><p tabIndex={0}>{selected.description}</p></Tip><span className={`ideas-badge ${selected.status==="Validated"?"is-positive":selected.status==="Refuted"?"is-negative":""}`}>{selected.status}</span></div><button className="ideas-button" onClick={()=>downloadIdeas([selected])}><Icon asset="imgIcon1"/>Export</button></section>
 <div className="ideas-detail-grid"><section className="ideas-panel"><div className="ideas-panel-title"><h4>Evidence <span className="ideas-badge">{selected.positive+selected.negative}</span></h4><span className="ideas-badge">All evidence</span></div>{selected.positive+selected.negative>0?<><article className="ideas-evidence is-supporting"><header><span>↗ Supporting signal</span><span className="ideas-badge">{selected.positive}</span></header><p>Research linked to this idea provides context for the decision.</p><footer>Interview evidence · supporting</footer></article><article className="ideas-evidence is-contradicting"><header><span>↙ Contradicting signal</span><span className="ideas-badge">{selected.negative}</span></header><p>Keep opposing evidence visible alongside the signals that support an idea.</p><footer>Interview evidence · contradicting</footer></article></>:<div className="ideas-empty"><h4>No evidence yet</h4><p>This idea is ready to be connected to research.</p></div>}</section>
 <aside className="ideas-panel ideas-details"><h4>Details</h4>{[["Folder",selected.folder],["When","Context"],["I want to","Action"],["So that","Outcome"],["Solution",selected.solution||"What could solve the problem"],["Validation signal",selected.signal||"How will we know it works?"],["Pain",`${selected.pain} / 5`],["Priority",`${selected.priority} / 5`]].map(([label,value])=><div key={label}><span>{label}</span><div className="ideas-field-display">{value}</div></div>)}</aside></div>
 </>:<><div className="ideas-title"><div><h3><Icon asset="imgLogoProductInsights"/>Ideas</h3><p>Manage hypotheses and Jobs To Be Done. Keep the evidence in view.</p></div></div>

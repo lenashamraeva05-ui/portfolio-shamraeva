@@ -22,14 +22,14 @@ export default function IdeasCasePage() {
     </header>
 
     <section className="case-process-intro case-process-story" aria-labelledby="case-process-title">
-      <div><h2 id="case-process-title">The work behind<br /><em>the interface.</em></h2><p>The task was to introduce a way to evaluate ideas and hypotheses inside Zernote. I connected three parts of the feature: the table where a team compares ideas, the panel where it formulates a new hypothesis, and the idea page where it examines supporting and contradicting evidence.</p></div>
+      <div><h2 id="case-process-title">The work behind<br /><em>the interface.</em></h2><p>The task was to introduce idea and hypothesis validation in Zernote. I approached it through Jobs To Be Done: when a team turns research into product choices, it needs to understand the need behind a suggestion, examine the evidence and decide what to investigate next. That job shaped the table, creation panel and idea page.</p></div>
       <Image src="/process-diagram.webp" alt="Design process: Define, Research, Develop, Measure and Refine" width={2170} height={725} sizes="(max-width:760px) 90vw, 800px" />
     </section>
 
     <section className="case-editorial case-work-stage" id="signals"><div>
-      <h2>An idea is a proposal.<br /><em>What makes it worth pursuing?</em></h2>
-      <p>The feature needed to distinguish a promising suggestion from a hypothesis with evidence behind it. “Automatic JTBD detection”, for example, proposes extracting Jobs To Be Done from interviews. Its title alone does not explain which problem it solves or whether the research supports that solution.</p>
-      <p>I used that idea as a thread through the flow: record the proposed solution, define a validation signal, then inspect the evidence before deciding its priority. Support requests and interview material belong with the idea as sources to examine, rather than becoming proof simply because they mention a similar need.</p>
+      <h2>Start with the need.<br /><em>Go deeper than the request.</em></h2>
+      <p>The starting point is the team’s job: turn interview material and support signals into a reasoned product decision. A request such as “extract JTBD automatically” names a solution. I first unpacked the need behind it: is the difficult part finding relevant moments, structuring a job, or checking the interpretation?</p>
+      <p>That distinction gives the investigation a direction. Support requests reveal friction; interviews help explore the situation, the current workaround and the desired progress. I used “Automatic JTBD detection” as a thread through the screens to connect that context to a hypothesis, its validation signal and the evidence needed to assess it.</p>
     </div></section>
 
     <SignalArtifacts />
@@ -37,7 +37,7 @@ export default function IdeasCasePage() {
     <section className="case-editorial case-work-stage" id="explore"><div>
       <h2>Three views.<br /><em>One validation task.</em></h2>
       <p>I separated the feature into an overview, a creation panel and an idea page. The table answers “Which idea needs attention?” The panel answers “What are we proposing and how would we check it?” The page answers “What supports or challenges it?”</p>
-      <p>For automatic JTBD detection, the user’s job is to turn interview material into usable findings; automation is one possible solution. Keeping that context separate from the proposal prevents a feature request from defining the problem too early.</p>
+      <p>I framed the core job as: “When reviewing research findings, I want to see which needs an idea addresses and what supports it, so I can choose what deserves further investigation.” On the idea page, “When / I want to / So that” preserves this situation, motivation and outcome separately from the proposed solution.</p>
     </div></section>
 
     <ExplorationArtifacts />
@@ -72,7 +72,7 @@ export default function IdeasCasePage() {
     <section className="case-editorial case-work-stage" id="research"><div>
       <h2>Test the flow.<br /><em>Not just the individual screens.</em></h2>
       <p>I structured the prototype review around a concrete task: find automatic JTBD detection in the table, explain its current assessment, open the idea and inspect the evidence. A second task follows a new hypothesis from the creation panel into its empty detail page.</p>
-      <p>The questions are specific to this feature: can someone distinguish pain from priority, notice the contradicting signals, and recognise that “No evidence” does not mean “Refuted”? These checks focus the review on whether the validation model is understandable.</p>
+      <p>The review returns to the job: can a person explain the need behind the JTBD idea and decide what to investigate next? I would look for confusion between pain and priority, overlooked contradicting signals, or “No evidence” being read as “Refuted”. Those are specific points where the interface could distort the decision.</p>
     </div></section>
 
     <InterviewArtifacts />
@@ -87,7 +87,7 @@ export default function IdeasCasePage() {
 
     <section className="case-editorial case-reflection case-work-stage" id="result"><div>
       <h2>One connected workflow.<br /><em>A clearer next step.</em></h2>
-      <p>The design connects the table, creation panel and idea page around one task: evaluating a hypothesis. A team can compare the JTBD idea, inspect what supports and challenges it, and capture another proposal without losing the distinction between an assumption and evidence.</p>
+      <p>The design connects the table, creation panel and idea page around the team’s job: move from an insight to a hypothesis that can be examined. The need remains visible alongside the proposed solution, while supporting and contradicting evidence helps the team choose the next investigation.</p>
       <p>The outcome shown here is the designed workflow and its interaction states. The table stays compact, the form gives the hypothesis structure, and the detail page makes room for the reasoning behind the decision.</p>
       <Link className="case-read case-navigation-button" href="/#featured-case-title"><ArrowLeft size={18} aria-hidden="true" />Back to work</Link>
     </div></section>
