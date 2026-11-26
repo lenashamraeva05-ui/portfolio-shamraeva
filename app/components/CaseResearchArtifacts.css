@@ -104,3 +104,6 @@
  .interview-notepad { padding: 24px; }
  .interview-followup { width: 90%; margin-left: -4px; }
 }
+
+.discussion-artifacts .signal-interview-notes { grid-template-columns: 1fr; gap: 20px; padding-bottom: 20px; }
+.discussion-artifacts .signal-interview-notes p>span { margin-top: 6px; }
