@@ -54,8 +54,8 @@ export default function IdeasCasePage() {
     <section className="case-chapter" id="capture">
       <div className="case-editorial"><div>
         <h2>Capture an idea.<br /><em>Leave room to learn.</em></h2>
-        <p>“New idea” opens a side panel over the table, preserving the list as context. Name, description and folder establish the idea; the hypothesis template separates “extract JTBD from interviews” from the observable signal that would make that proposal worth pursuing.</p>
-        <p>Pain and priority can remain unset while the hypothesis is being formed. Creating the idea opens its detail page with “No evidence”, giving the team a place to connect research without implying that the new proposal has already been validated.</p>
+        <p>“New idea” opens a side panel over the table. Hypothesis, JTBD and No template support different starting points; the library explains the selected structure. For the JTBD idea, situation, desired progress and outcome stay separate from the proposed automation and its validation signal.</p>
+        <p>Once a title and description are entered, the AI-assisted flow offers draft fields to review and apply without replacing existing work. Pain and priority can also remain unset. Creating the idea opens its page with “No evidence”, ready to connect the proposal to research.</p>
       </div></div>
       <figure className="case-wide"><IdeasDemo initialView="create" /></figure>
     </section>
@@ -64,7 +64,7 @@ export default function IdeasCasePage() {
       <div className="case-editorial"><div>
         <h2>Keep the evidence<br /><em>close to the decision.</em></h2>
         <p>Opening automatic JTBD detection changes the task from comparing ideas to examining one hypothesis. Evidence occupies the main column; the folder, JTBD context, proposed solution, validation signal and assessment stay together on the right.</p>
-        <p>Supporting and contradicting material remain separate so the team can inspect both sides. The page also needs a useful starting state: a newly created idea has no evidence yet, without looking like a failed hypothesis.</p>
+        <p>Supporting, neutral and contradicting signals remain distinct, with filters, expandable excerpts and links to their source material. Details can be edited alongside the evidence; change history keeps track of those edits. The search state shows progress while signals and connections are being gathered.</p>
       </div></div>
       <figure className="case-wide"><IdeasDemo initialView="detail" /></figure>
     </section>
