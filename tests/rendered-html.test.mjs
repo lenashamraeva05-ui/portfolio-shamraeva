@@ -567,6 +567,11 @@ test("exports the detailed idea case with a homepage entry and local design asse
   for (const chapter of ["compare", "capture", "evidence"]) assert.ok(page.includes(`id="${chapter}"`));
   assert.match(page, /New idea/);
   assert.match(page, /Hypothesis template/);
+  assert.match(page, /id="case-process-title"/);
+  assert.doesNotMatch(page, /class="case-eyebrow"/);
+  assert.doesNotMatch(page, /[А-Яа-яЁё]/);
+  assert.match(page, /ideas-evidence is-supporting/);
+  assert.match(page, /ideas-evidence is-contradicting/);
   assert.match(page, /Contradicting signal/);
   assert.doesNotMatch(page, /https:\/\/www\.figma\.com\/api\/mcp\/asset/);
   const assets = [...page.matchAll(/src="(\/case-ideas\/[^"?]+)"/g)].map(m => m[1]);
