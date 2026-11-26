@@ -4,6 +4,7 @@ import Image from "@/components/ResponsiveImage";
 import PortfolioHeader from "../../components/PortfolioHeader";
 import Link from "../../components/StaticLink";
 import IdeasDemo from "../../components/IdeasDemo";
+import { SignalArtifacts, ExplorationArtifacts, InterviewArtifacts } from "../../components/CaseResearchArtifacts";
 import "../../components/IdeasCase.css";
 
 export const metadata: Metadata = {
@@ -34,11 +35,15 @@ export default function IdeasCasePage() {
       <p>I framed the feature around a practical question: how can a team capture an idea without losing the reasons for exploring it?</p>
     </div></section>
 
+    <SignalArtifacts />
+
     <section className="case-editorial case-work-stage" id="explore"><div>
       <h2>Understand the problem<br /><em>before arranging the screens.</em></h2>
       <p>I broke the workflow into three jobs: capture a thought, compare it with other ideas and examine its evidence. That gave each screen a purpose before the visual details were refined.</p>
       <p>The structure connects an idea to its description, folder, hypothesis, pain, priority and evidence. Jobs To Be Done fields keep the user’s context separate from a proposed solution.</p>
     </div></section>
+
+    <ExplorationArtifacts />
 
     <section className="case-chapter" id="compare">
       <div className="case-editorial"><div>
@@ -46,7 +51,7 @@ export default function IdeasCasePage() {
         <p>I explored the overview as a table so that ideas could be compared in one place. Names and idea types lead the scan; status, pain, priority, confidence and evidence support the next decision.</p>
         <p>Filters narrow the question. Table settings let the team choose the context it needs. Opening an idea leads to its evidence without making the overview carry every detail.</p>
       </div></div>
-      <figure className="case-wide"><IdeasDemo /><figcaption>Explore the prototype: filter the list, change visible columns, edit priority or open an idea.</figcaption></figure>
+      <figure className="case-wide"><IdeasDemo /></figure>
     </section>
 
     <section className="case-editorial case-work-stage" id="research"><div>
@@ -55,13 +60,15 @@ export default function IdeasCasePage() {
       <p>Supporting and contradicting signals stay separate. Confidence belongs beside the evidence, while an idea with no evidence can remain visible without appearing validated.</p>
     </div></section>
 
+    <InterviewArtifacts />
+
     <section className="case-chapter" id="evidence">
       <div className="case-editorial"><div>
         <h2>Keep the evidence<br /><em>close to the decision.</em></h2>
         <p>The detail view brings the hypothesis, supporting material and assessment together. Evidence is the main content; structured context stays in a quieter side column.</p>
         <p>This is where a team can move beyond a score and inspect the reasoning behind an idea.</p>
       </div></div>
-      <figure className="case-wide"><IdeasDemo initialView="detail" /><figcaption>Idea detail: evidence on one side, user context and assessment on the other. The summaries shown are illustrative.</figcaption></figure>
+      <figure className="case-wide"><IdeasDemo initialView="detail" /></figure>
     </section>
 
     <section className="case-editorial case-work-stage" id="discussion"><div>
@@ -76,7 +83,7 @@ export default function IdeasCasePage() {
         <p>The side panel keeps the list in context. It starts with a name and description, then separates the proposed solution from the signal that would support it.</p>
         <p>An idea can be created before its assessment is complete. It starts with no evidence, ready for research rather than presented as a proven answer.</p>
       </div></div>
-      <figure className="case-wide"><IdeasDemo initialView="create" /><figcaption>Try creating an idea. Its details keep the proposed solution and validation signal together.</figcaption></figure>
+      <figure className="case-wide"><IdeasDemo initialView="create" /></figure>
     </section>
 
     <section className="case-editorial case-reflection case-work-stage" id="result"><div>
