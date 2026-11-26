@@ -1,0 +1,35 @@
+/* One owner for screen geometry: shared by development and the static export. */
+.style-showcase { max-width: 1480px; margin: 0 auto; padding: 100px var(--page-x) 120px; }
+.style-showcase-heading { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: start; gap: 64px; width: min(100%,1120px); margin: 0 auto 44px; }
+.style-showcase-heading h2 { margin: 0; max-width: none; font-size: clamp(40px,4vw,60px); line-height: 1.08; font-weight: 550; letter-spacing: -.045em; white-space: nowrap; }
+.style-showcase-heading > p { max-width: 460px; margin: 0 0 4px; color: #98a39c; font-size: 15px; line-height: 1.65; }
+.style-showcase-stack { position: relative; isolation: isolate; }
+.style-showcase-card { position: sticky; top: min(calc(104px + var(--stack-index) * 14px),calc(100svh - var(--screen-height,900px) - 20px)); z-index: calc(1 + var(--stack-index)); margin-bottom: 120px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.style-showcase-card:last-child { margin-bottom: 0; }
+.style-showcase-perspective { padding: 0 4px 20px; }
+.style-showcase-surface { padding: 0; overflow: hidden; isolation: isolate; border: 2px solid #45484b; border-radius: 22px; background: #111213; box-shadow: none; }
+.style-showcase-surface > .vertex-stage, .style-showcase-surface > .experiment-stage, .style-showcase-surface > .flow-stage { border-radius: 20px; }
+.style-showcase-pan-hint { display: none; }
+#style { scroll-margin-top: 110px; }
+/* Paint the correct scale before hydration; older browsers use the JS fallback. */
+@supports (zoom: calc(1px / 1px)) and (width: 1cqw) {
+ .vertex-stage, .experiment-stage, .flow-stage { container-type: inline-size; }
+ .style-showcase-surface .vertex-shell, .style-showcase-surface .experiment-shell, .style-showcase-surface .flow-shell { zoom: calc(100cqw / 1320px); }
+}
+@media(max-width:760px) {
+ .style-showcase { padding: 64px 20px 72px; }
+ .style-showcase-heading { display: block; margin-bottom: 28px; }
+ .style-showcase-heading h2 { font-size: 44px; }
+ .style-showcase-heading > p { margin-top: 20px; max-width: 100%; font-size: 14px; }
+ .style-showcase-card { top: min(84px,calc(100svh - var(--screen-height,850px) - 16px)); margin-bottom: 80px; }
+ .style-showcase-card:last-child { margin-bottom: 0; }
+ .style-showcase-perspective { overflow-x: auto; padding: 0 4px 16px; scrollbar-width: thin; scrollbar-color: #56645b #151a17; }
+ .style-showcase-surface { min-width: 1160px; }
+ .style-showcase-pan-hint { display: block; margin: 10px 6px 0; color: #9aa69e; font-size: 12px; }
+}
+
+/* Fixed-size screens can skip offscreen layout/paint without changing the stack size. */
+.style-showcase-surface .vertex-shell, .style-showcase-surface .experiment-shell, .style-showcase-surface .flow-shell { content-visibility: auto; }
+/* Keep portfolio cursor decorations out of the interface examples. */
+.style-showcase-surface, .style-showcase-surface * { cursor: default; }
+body:has(.style-showcase-surface:hover) .target-cursor-wrapper { visibility: hidden; }

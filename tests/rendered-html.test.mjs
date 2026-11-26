@@ -391,7 +391,7 @@ test("shows the reconstructed interface studies before other projects and keeps 
   assert.match(html, /New company/);
   assert.doesNotMatch(html, /INTERFACE EXPLORATIONS|style-vertexpoint-dark/);
   const about = await render("/about");
-  assert.match(about, /class="principles-heading"/);
+  assert.doesNotMatch(about, /class="principles-heading"/);
   assert.doesNotMatch(html, /class="principles-heading"/);
   assert.doesNotMatch(html, /class="principles-heading" data-reveal/);
   assert.match(html, /NDA · Startup project/);
@@ -533,8 +533,8 @@ test("renders three hover-only studies and moves the process to About", async ()
   assert.match(studies, /arctic fox/);
   assert.match(studies, /Image Generator/);
   assert.doesNotMatch(html, /id="design-process"/);
-  assert.match(about, /id="design-process"/);
-  assert.match(about, /Design process cycle/);
+  assert.doesNotMatch(about, /id="design-process"/);
+  assert.doesNotMatch(about, /Design process cycle/);
   const css = await readFile(new URL("../app/components/VertexCRM.css",import.meta.url),"utf8");
   assert.match(css,/zoom: var\(--crm-scale\)/);
   assert.doesNotMatch(css,/transform: scale\(var\(--crm-scale\)\)/);

@@ -557,54 +557,6 @@
       }
     ]
   },
-  "/process-diagram.webp": {
-    "width": 2172,
-    "height": 724,
-    "sources": [
-      {
-        "width": 160,
-        "src": "/optimized/process-diagram-dd7dba3b8b-160.webp"
-      },
-      {
-        "width": 320,
-        "src": "/optimized/process-diagram-dd7dba3b8b-320.webp"
-      },
-      {
-        "width": 640,
-        "src": "/optimized/process-diagram-dd7dba3b8b-640.webp"
-      },
-      {
-        "width": 960,
-        "src": "/optimized/process-diagram-dd7dba3b8b-960.webp"
-      },
-      {
-        "width": 1200,
-        "src": "/optimized/process-diagram-dd7dba3b8b-1200.webp"
-      }
-    ],
-    "avifSources": [
-      {
-        "width": 160,
-        "src": "/optimized/process-diagram-dd7dba3b8b-160.avif"
-      },
-      {
-        "width": 320,
-        "src": "/optimized/process-diagram-dd7dba3b8b-320.avif"
-      },
-      {
-        "width": 640,
-        "src": "/optimized/process-diagram-dd7dba3b8b-640.avif"
-      },
-      {
-        "width": 960,
-        "src": "/optimized/process-diagram-dd7dba3b8b-960.avif"
-      },
-      {
-        "width": 1200,
-        "src": "/optimized/process-diagram-dd7dba3b8b-1200.avif"
-      }
-    ]
-  },
   "/product-designer-card.webp": {
     "width": 1200,
     "height": 1802,

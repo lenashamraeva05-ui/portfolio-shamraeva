@@ -1,11 +1,6 @@
 .vertex-stage { position: relative; width: 100%; aspect-ratio: 1320 / 924; overflow: hidden; border-radius: 13px; text-align: left; --crm-scale: .8; --v-bg: #0c0d0e; --v-panel: #171819; --v-hover: #28292a; --v-line: #2b2c2d; --v-text: #ececed; --v-muted: #a3a3a5; --v-strong: #fff; --v-inverse: #121314; --v-metric: linear-gradient(130deg,#1c1d1e,#151617); color: var(--v-text); background: var(--v-bg); }
-.vertex-light { --v-bg: #fff; --v-panel: #fafbfc; --v-hover: #edf0f2; --v-line: #e6e9ec; --v-text: #202629; --v-muted: #778189; --v-strong: #181d21; --v-inverse: #fff; --v-metric: linear-gradient(130deg,#fff,#fafbfc); }
 .vertex-shell { position: absolute; top: 0; left: 0; display: grid; grid-template-columns: 248px 1fr; width: 1320px; height: 924px; zoom: var(--crm-scale); background: var(--v-bg); color: var(--v-text); font-family: var(--font-inter),Arial,sans-serif; font-size: 13px; line-height: 1.35; letter-spacing: -.012em; }
 .vertex-shell * { box-sizing: border-box; }
-.vertex-shell button, .vertex-shell input { font: inherit; letter-spacing: inherit; }
-.vertex-shell button { color: inherit; cursor: pointer; }
-.vertex-shell button:focus-visible, .vertex-shell input:focus-visible { outline: 2px solid #72b995; outline-offset: 2px; }
-.vertex-shell button { border: 0; background: transparent; }
 .vertex-shell svg { flex: 0 0 auto; stroke-width: 1.8; }
 .vertex-sidebar { position: relative; display: flex; flex-direction: column; padding: 14px 14px 12px; border-right: 1px solid var(--v-line); background: linear-gradient(120deg,var(--v-bg),var(--v-panel)); }
 .vertex-workspace { display: flex; align-items: center; gap: 18px; padding: 3px 12px 20px; width: 100%; text-align: left; }
@@ -13,7 +8,6 @@
 .vertex-workspace strong { display: flex; align-items: center; gap: 4px; font-weight: 600; font-size: 14px; }
 .vertex-workspace small { display: flex; align-items: center; gap: 3px; color: var(--v-muted); font-size: 10px; }
 .vertex-side-search { display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 12px; margin-bottom: 16px; border: 1px solid #383a3c; border-radius: 9px; color: var(--v-muted); background: var(--v-hover); }
-.vertex-side-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: var(--v-text); }
 .vertex-side-search>span { display: flex; align-items: center; gap: 2px; }
 .vertex-nav { display: grid; gap: 2px; }
 .vertex-nav .vertex-control { display: flex; align-items: center; gap: 14px; min-height: 30px; width: 100%; padding: 5px 12px; border-radius: 7px; text-align: left; }
@@ -29,7 +23,6 @@
 .vertex-profile>span:last-child { margin-left: auto; }
 .vertex-avatar { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid #ffffff36; border-radius: 50%; background: #485c69; color: #fff; font-size: 8px; font-weight: 700; letter-spacing: -.04em; }
 .vertex-avatar-0 { background: #775573; }.vertex-avatar-1 { background: #3e7380; }.vertex-avatar-2 { background: #8c7446; }.vertex-avatar-3 { background: #457963; }
-.vertex-avatar-profile { width: 38px; height: 38px; border-radius: 9px; background: #ad8a4d; color: #383020; font-size: 12px; }
 .vertex-main { min-width: 0; overflow: hidden; }
 .vertex-topbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; height: 62px; padding: 0 18px 0 22px; border-bottom: 1px solid var(--v-line); }
 .vertex-topbar>div { display: flex; align-items: center; gap: 10px; }
@@ -41,45 +34,27 @@
 .vertex-content { padding: 18px 16px 20px 19px; }
 .vertex-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
 .vertex-metric { position: relative; height: 119px; padding: 15px 15px; overflow: hidden; border: 1px solid var(--v-line); border-radius: 12px; background: var(--v-metric); }
-.vertex-metric-label { display: flex; align-items: center; gap: 9px; color: var(--v-text); white-space: nowrap; font-size: 12px; }
-.vertex-metric-label svg { }.vertex-metric p { margin: 15px 0 8px; font-size: 12px; color: var(--v-muted); }.vertex-metric p strong { font-size: 18px; color: var(--v-text); font-weight: 600; }
+.vertex-metric-label { display: flex; align-items: center; gap: 9px; color: var(--v-text); white-space: nowrap; font-size: 12px; }.vertex-metric p { margin: 15px 0 8px; font-size: 12px; color: var(--v-muted); }.vertex-metric p strong { font-size: 18px; color: var(--v-text); font-weight: 600; }
 .vertex-change { display: inline-flex; align-items: center; gap: 4px; padding: 3px 5px; border-radius: 6px; background: #cbd9d014; font-size: 12px; }
-.vertex-sparkline { position: absolute; bottom: 18px; right: 12px; width: 102px; height: 38px; fill: none; stroke: #c9cccc; stroke-width: 1.8; stroke-linecap: round; }.vertex-light .vertex-sparkline { stroke: #54ba84; }.vertex-light .vertex-sparkline-1 { stroke: #e78282; }
+.vertex-sparkline { position: absolute; bottom: 18px; right: 12px; width: 102px; height: 38px; fill: none; stroke: #c9cccc; stroke-width: 1.8; stroke-linecap: round; }
 .vertex-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; padding-bottom: 9px; border-bottom: 1px solid var(--v-line); }
 .vertex-view-tabs { display: flex; gap: 7px; }.vertex-view-tabs .vertex-control { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 7px; font-size: 13px; }.vertex-view-tabs .vertex-control[aria-pressed="true"] { background: var(--v-hover); }
 .vertex-tool-actions { display: flex; align-items: center; gap: 7px; }.vertex-tool-actions>.vertex-control { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid var(--v-line); border-radius: 8px; font-size: 12px; }.vertex-tool-actions>.vertex-control:hover { background: var(--v-hover); }
-.vertex-table-search { display: flex; align-items: center; gap: 7px; max-width: 96px; }.vertex-table-search input { min-width: 0; width: 65px; background: transparent; border: 0; color: var(--v-text); outline: 0; }
+.vertex-table-search { display: flex; align-items: center; gap: 7px; max-width: 96px; }
 .vertex-shell .vertex-new { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 31px; padding: 6px 12px; border-radius: 8px; background: var(--v-strong); color: var(--v-inverse); font-weight: 500; }
 .vertex-filters { display: flex; align-items: center; gap: 10px; padding: 10px 0 15px; min-height: 54px; }.vertex-filters>.vertex-control { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid var(--v-line); border-radius: 999px; font-size: 12px; }.vertex-filters>.vertex-control.vertex-add-filter { border-color: transparent; }.vertex-filters>.vertex-control:hover { background: var(--v-hover); }
-.vertex-table-wrap { overflow: hidden; border: 1px solid var(--v-line); border-radius: 11px; }.vertex-table { width: 100%; table-layout: fixed; border-collapse: collapse; color: var(--v-text); font-size: 12px; }.vertex-table th { height: 37px; padding: 0 10px; text-align: left; background: var(--v-panel); font-weight: 500; border-bottom: 1px solid var(--v-line); }.vertex-table th>span,.vertex-table th button { display: flex; align-items: center; gap: 7px; width: 100%; padding: 0; font-size: 11px; white-space: nowrap; }.vertex-table th svg:last-child { margin-left: auto; }.vertex-table td { height: 34px; padding: 0 10px; overflow: hidden; border-bottom: 1px solid var(--v-line); white-space: nowrap; text-overflow: ellipsis; }.vertex-table tr:last-child td { border-bottom: 0; }.vertex-table tr:hover td { background: var(--v-panel); }.vertex-table input { width: 13px; height: 13px; accent-color: #599e7a; margin: 0; vertical-align: middle; }
+.vertex-table-wrap { overflow: hidden; border: 1px solid var(--v-line); border-radius: 11px; }.vertex-table { width: 100%; table-layout: fixed; border-collapse: collapse; color: var(--v-text); font-size: 12px; }.vertex-table th { height: 37px; padding: 0 10px; text-align: left; background: var(--v-panel); font-weight: 500; border-bottom: 1px solid var(--v-line); }.vertex-table th>span { display: flex; align-items: center; gap: 7px; width: 100%; padding: 0; font-size: 11px; white-space: nowrap; }.vertex-table th svg:last-child { margin-left: auto; }.vertex-table td { height: 34px; padding: 0 10px; overflow: hidden; border-bottom: 1px solid var(--v-line); white-space: nowrap; text-overflow: ellipsis; }.vertex-table tr:last-child td { border-bottom: 0; }.vertex-table tr:hover td { background: var(--v-panel); }
 .vertex-col-check { width: 3%; }.vertex-col-company { width: 14%; }.vertex-col-description { width: 20%; }.vertex-col-domain { width: 14%; }.vertex-col-location { width: 17%; }.vertex-col-person { width: 19%; }.vertex-col-status { width: 13%; }
-.vertex-company-name { display: flex; align-items: center; gap: 9px; }.vertex-brand { display: inline-flex; flex: 0 0 20px; width: 20px; height: 22px; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; letter-spacing: -.08em; }.vertex-brand-intel { font-size: 9px; letter-spacing: -.04em; border-radius: 50%; border: 1px solid currentColor; height: 13px; }.vertex-brand-microsoft { font-size: 23px; }.vertex-brand-amazon { font-size: 23px; font-family: Georgia,serif; }.vertex-light .vertex-brand-apple,.vertex-light .vertex-brand-tesla,.vertex-light .vertex-brand-spacex { color: #222 !important; }
-.vertex-description { display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }.vertex-description svg { margin-left: auto; }.vertex-location { display: flex; align-items: center; gap: 7px; }.vertex-location>span { font-size: 18px; }.vertex-person { display: flex; align-items: center; gap: 8px; }.vertex-person .vertex-avatar { width: 23px; height: 23px; }.vertex-status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: #353637; color: #dcdfdf; font-size: 10px; line-height: 1.2; white-space: nowrap; }.vertex-status i { width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; }.vertex-status-follow-up { background: #26383e; color: #b4dcf1; }.vertex-status-follow-up i { background: #64bce7; border: 0; }.vertex-status-in-negotiation { background: #3c3220; color: #f0dfaf; }.vertex-status-in-negotiation i { background: #e8bc45; border: 0; }.vertex-status-complete { background: #20382d; color: #bfe6cd; }.vertex-status-complete i { background: #bfe6cd; border: 0; }.vertex-light .vertex-status { background: #f1f3f5; color: #485058; }.vertex-light .vertex-status-follow-up { color: #2482b5; background: #e9f6fd; }.vertex-light .vertex-status-in-negotiation { color: #a2761f; background: #fff8e9; }.vertex-light .vertex-status-complete { color: #31815a; background: #eaf8ef; }
-.style-showcase-surface { position: relative; border: 1px solid #414943; border-radius: 14px; background: #0c0e0d; transform: none; transform-style: flat; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
-@media (max-width:760px) { .style-showcase-surface { transform: none; } }
-@media (prefers-reduced-motion:reduce) { .style-showcase-surface { transform: none !important; transition: none; } }
+.vertex-company-name { display: flex; align-items: center; gap: 9px; }.vertex-brand { display: inline-flex; flex: 0 0 20px; width: 20px; height: 22px; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; letter-spacing: -.08em; }.vertex-brand-intel { font-size: 9px; letter-spacing: -.04em; border-radius: 50%; border: 1px solid currentColor; height: 13px; }.vertex-brand-microsoft { font-size: 23px; }.vertex-brand-amazon { font-size: 23px; font-family: Georgia,serif; }
+.vertex-description { display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }.vertex-description svg { margin-left: auto; }.vertex-location { display: flex; align-items: center; gap: 7px; }.vertex-location>span { font-size: 18px; }.vertex-person { display: flex; align-items: center; gap: 8px; }.vertex-person .vertex-avatar { width: 23px; height: 23px; }.vertex-status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: #353637; color: #dcdfdf; font-size: 10px; line-height: 1.2; white-space: nowrap; }.vertex-status i { width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; }.vertex-status-follow-up { background: #26383e; color: #b4dcf1; }.vertex-status-follow-up i { background: #64bce7; border: 0; }.vertex-status-in-negotiation { background: #3c3220; color: #f0dfaf; }.vertex-status-in-negotiation i { background: #e8bc45; border: 0; }.vertex-status-complete { background: #20382d; color: #bfe6cd; }.vertex-status-complete i { background: #bfe6cd; border: 0; }
 
 /* Real interface planes share one perspective instead of a flattened screenshot. */
-.style-showcase-surface .vertex-stage { overflow: visible; }
-.style-showcase-surface .vertex-shell, .style-showcase-surface .vertex-main, .style-showcase-surface .vertex-content { transform-style: flat; }
-.style-showcase-surface .vertex-main { overflow: visible; }
-.style-showcase-surface .vertex-sidebar { transform: none; border-radius: 12px 0 0 12px; }
-.style-showcase-surface .vertex-topbar { transform: none; }
-.style-showcase-surface .vertex-metric { transform: none; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
-.style-showcase-surface .vertex-metric:hover { }
-.style-showcase-surface .vertex-table-wrap { transform: none; background: var(--v-bg); }
-.style-showcase-surface { transform: none; }
-@media (max-width:760px), (prefers-reduced-motion:reduce) {
-  .style-showcase-surface { transform: none; }
-  .style-showcase-surface .vertex-sidebar, .style-showcase-surface .vertex-topbar, .style-showcase-surface .vertex-metric, .style-showcase-surface .vertex-metric:hover, .style-showcase-surface .vertex-table-wrap { transform: none; }
-}
 
 .vertex-brand-vector { display: block; width: 19px; height: 19px; background: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain; }
 .vertex-brand-intel { border: 0; height: 22px; }
 .vertex-brand-google .vertex-brand-vector { background: conic-gradient(#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 67%,#ea4335 67% 82%,#4285f4 82%); }
 .vertex-microsoft-mark { display: grid; width: 16px; height: 16px; grid-template-columns: 1fr 1fr; gap: 1px; }
 .vertex-microsoft-mark i:nth-child(1) { background: #f25022; }.vertex-microsoft-mark i:nth-child(2) { background: #7fba00; }.vertex-microsoft-mark i:nth-child(3) { background: #00a4ef; }.vertex-microsoft-mark i:nth-child(4) { background: #ffb900; }
-.vertex-light { color-scheme: light; }
 
 /* Presentation only: hover responses, no app navigation or data actions. */
 .vertex-study { --v-bg: #111213; --v-panel: #1b1c1d; --v-hover: #303233; --v-line: #343638; --v-metric: #202122; }
@@ -108,14 +83,6 @@
 .vertex-change { background: #a4d8b414; color: #b5dcc0; }
 .vertex-change-negative { color: #e5a9ad; background: #e1a1a510; }
 .vertex-sparkline { stroke: #afd6b9; }.vertex-sparkline-1 { stroke: #dfa8ac; }
-.style-showcase-surface { padding: 3px; border: 2px solid #505955; border-radius: 24px; background: #141718; transform: none; }
-.style-showcase-perspective { padding: 16px 10px 30px; }
-.style-showcase-pan-hint { display: none; }
-@media (max-width:760px) {
- .style-showcase-perspective { overflow-x: auto; padding: 10px 6px 24px; scrollbar-width: thin; scrollbar-color: #56645b #151a17; }
- .style-showcase-surface { min-width: 1160px; transform: none; border-radius: 22px; }
- .style-showcase-pan-hint { display: block; margin: 10px 6px 0; color: #9aa69e; font-size: 12px; }
-}
 @media (prefers-reduced-motion:reduce) { .vertex-control, .vertex-table tbody tr { transition: none; } }
 
 .vertex-description>span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -138,18 +105,14 @@
 .vertex-control, .vertex-workspace, .vertex-side-search, .vertex-profile, .vertex-avatar, .vertex-more-members, .vertex-table th, .vertex-table td, .vertex-status, .vertex-checkbox, .vertex-brand, .vertex-nav-heading svg { transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
 @media (hover: hover) and (pointer: fine) {
  .vertex-workspace:hover, .vertex-profile:hover { background: #ffffff09; }
- .vertex-workspace:hover .vertex-workspace-logo { }
  .vertex-workspace-logo { transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
  .vertex-side-search:hover { border-color: #737c7b; background: #3b3f40; }
  .vertex-control:hover { background: #343738; color: #fff; }
  .vertex-topbar .vertex-enrich:hover { background: #d4e5df; color: #101514; }
- .vertex-avatar:hover, .vertex-more-members:hover { }
  .vertex-nav-heading svg:hover { color: #fff; }
  .vertex-table th:hover { background: #303435; color: #fff; }
  .vertex-table tbody tr:hover td { background: #202526; }
  .vertex-table tbody tr td:hover { background: #2a3031; }
- .vertex-table td:hover .vertex-brand { }
- .vertex-status:hover { }
  .vertex-checkbox:hover { background: #ffffff25; border-color: #eef5f1; }
  .vertex-metric:hover { border-color: #697770; }
  .vertex-metric:hover .vertex-sparkline { stroke-width: 2.2; }
@@ -161,25 +124,8 @@
 }
 
 /* Opaque, unfiltered sheets keep stacked screens sharp and prevent bleed-through. */
-.style-showcase-card { position: sticky; top: min(calc(104px + var(--stack-index) * 14px), calc(100svh - var(--screen-height, 900px) - 20px)); z-index: calc(1 + var(--stack-index)); margin-bottom: 120px; }
-.style-showcase-card:last-child { margin-bottom: 0; }
-.style-showcase-perspective { padding: 0 4px 20px; perspective: none; }
-.style-showcase-surface { padding: 3px; border: 2px solid #505955; border-radius: 24px; background: #141718; transform: none; transform-style: flat; }
-.style-showcase-surface .vertex-shell, .style-showcase-surface .vertex-main, .style-showcase-surface .vertex-content { transform-style: flat; }
-@media (max-width:760px) {
- .style-showcase-card { position: sticky; top: min(84px, calc(100svh - var(--screen-height, 850px) - 16px)); margin-bottom: 80px; }
- .style-showcase-perspective { padding: 0 4px 16px; }
-}
 /* Scope stack geometry above global presentation defaults in the production CSS bundle. */
-#style .style-showcase-stack > .style-showcase-card { position: sticky; top: min(calc(104px + var(--stack-index) * 14px), calc(100svh - var(--screen-height, 900px) - 20px)); padding: 0; margin-bottom: 120px; border: 0; background: transparent; }
-#style .style-showcase-stack > .style-showcase-card:last-child { margin-bottom: 0; }
-#style .style-showcase-perspective { padding: 0 4px 20px; perspective: none; }
-#style .style-showcase-surface { padding: 3px; border: 2px solid #505955; border-radius: 24px; background: #141718; transform: none; transform-style: flat; }
-@media(max-width:760px) { #style .style-showcase-stack > .style-showcase-card { top: min(84px, calc(100svh - var(--screen-height, 850px) - 16px)); margin-bottom: 80px; } #style .style-showcase-perspective { padding: 0 4px 16px; } }
 
 /* One opaque clipped surface, one border; no halos or independently moving planes. */
-#style .style-showcase-surface { padding: 0; overflow: hidden; isolation: isolate; border: 2px solid #45484b; border-radius: 22px; background: #111213; box-shadow: none; }
-#style .style-showcase-surface > .vertex-stage, #style .style-showcase-surface > .experiment-stage, #style .style-showcase-surface > .flow-stage { border-radius: 20px; }
-#style .vertex-shell { border: 0; }
 
 .vertex-country-flag { display: block; flex: 0 0 20px; border-radius: 2px; overflow: hidden; }

@@ -10,6 +10,7 @@ export default function PortfolioHeader() {
   const [contactOpen, setContactOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("work");
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -18,6 +19,24 @@ export default function PortfolioHeader() {
     window.addEventListener("scroll", updateHeader, { passive: true });
     return () => window.removeEventListener("scroll", updateHeader);
   }, []);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const updateSection = () => {
+      const contact = document.getElementById("contact");
+      const activationLine = Math.max((headerRef.current?.getBoundingClientRect().bottom ?? 0) + 24, window.innerHeight * 0.35);
+      setActiveSection(contact && contact.getBoundingClientRect().top <= activationLine ? "contact" : "work");
+    };
+    updateSection();
+    window.addEventListener("scroll", updateSection, { passive: true });
+    window.addEventListener("resize", updateSection);
+    window.addEventListener("hashchange", updateSection);
+    return () => {
+      window.removeEventListener("scroll", updateSection);
+      window.removeEventListener("resize", updateSection);
+      window.removeEventListener("hashchange", updateSection);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const closeMenu = (event: KeyboardEvent) => {
@@ -50,8 +69,8 @@ export default function PortfolioHeader() {
         </Link>
 
         <nav aria-label="Primary navigation" id="primary-navigation">
-          <Link prefetch={true} href="/#work" aria-current={pathname === "/" ? "page" : undefined} onClick={() => setNavOpen(false)}>Work</Link>
-          <Link prefetch={true} href="/#contact" onClick={() => setNavOpen(false)}>Contact</Link>
+          <Link prefetch={true} href="/#work" aria-current={pathname === "/" && activeSection === "work" ? "location" : undefined} onClick={() => setNavOpen(false)}>Work</Link>
+          <Link prefetch={true} href="/#contact" aria-current={pathname === "/" && activeSection === "contact" ? "location" : undefined} onClick={() => setNavOpen(false)}>Contact</Link>
           <Link prefetch={true} href="/resume/" aria-current={pathname === "/resume" ? "page" : undefined} onClick={() => setNavOpen(false)}>Resume</Link>
           <Link prefetch={true} href="/about/" aria-current={pathname === "/about" ? "page" : undefined} onClick={() => setNavOpen(false)}>About</Link>
         </nav>
