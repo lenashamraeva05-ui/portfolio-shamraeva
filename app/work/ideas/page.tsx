@@ -25,9 +25,6 @@ export default function IdeasCasePage() {
       <div><h2 id="case-process-title">The work behind<br /><em>the interface.</em></h2><p>I design functional products step by step, even when things get complex. This case follows the work behind the screens: understanding the signals, exploring the problem, prototyping, questioning the design through research and discussion, and bringing the decisions together.</p></div>
       <Image src="/process-diagram.webp" alt="Design process: Define, Research, Develop, Measure and Refine" width={2170} height={725} sizes="(max-width:760px) 90vw, 800px" />
     </section>
-    <nav className="case-process-navigation" aria-label="Case study chapters">
-      <a href="#signals">Signals</a><span aria-hidden="true">→</span><a href="#explore">Explore</a><span aria-hidden="true">→</span><a href="#compare">Prototype</a><span aria-hidden="true">→</span><a href="#research">Research</a><span aria-hidden="true">→</span><a href="#discussion">Discuss</a><span aria-hidden="true">→</span><a href="#result">Result</a>
-    </nav>
 
     <section className="case-editorial case-work-stage" id="signals"><div>
       <h2>Start with signals.<br /><em>Find the real question.</em></h2>
