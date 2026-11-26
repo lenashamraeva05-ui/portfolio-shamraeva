@@ -11,6 +11,7 @@ import SpotlightCard from "@/components/SpotlightCard";
 import ContactNote from "./components/ContactNote";
 import WhyMe from "./components/WhyMe";
 import StyleShowcase from "./components/StyleShowcase";
+import FeaturedCase from "./components/FeaturedCase";
 
 type Project = ProjectCaseData & {
   id: string;
@@ -330,6 +331,8 @@ export default function Home() {
       </div>
 
       <StyleShowcase />
+
+      <FeaturedCase />
 
       <section
         className="more-work"

@@ -556,3 +556,20 @@ test("starts Zernote previews early and bounds mobile image resolution", async (
   assert.ok(sources.length > 5);
   for(const [,srcset] of sources) for(const candidate of srcset.split(",")) assert.ok(Number(candidate.trim().split(" ").at(-1).slice(0,-1))<=640);
 });
+
+
+test("exports the detailed idea case with a homepage entry and local design assets", async () => {
+  const home = await render();
+  const page = await render("/work/ideas");
+  assert.ok(home.indexOf('id="style"') < home.indexOf('id="featured-case-title"'));
+  assert.ok(home.indexOf('id="featured-case-title"') < home.indexOf('id="more-work-title"'));
+  assert.match(home, /href="\/work\/ideas\/"/);
+  for (const chapter of ["compare", "capture", "evidence"]) assert.ok(page.includes(`id="${chapter}"`));
+  assert.match(page, /New idea/);
+  assert.match(page, /Hypothesis template/);
+  assert.match(page, /Contradicting signal/);
+  assert.doesNotMatch(page, /https:\/\/www\.figma\.com\/api\/mcp\/asset/);
+  const assets = [...page.matchAll(/src="(\/case-ideas\/[^"?]+)"/g)].map(m => m[1]);
+  assert.ok(assets.length > 0);
+  for (const src of new Set(assets)) assert.ok((await stat(new URL(`../dist/client${src}`, import.meta.url))).size > 0);
+});

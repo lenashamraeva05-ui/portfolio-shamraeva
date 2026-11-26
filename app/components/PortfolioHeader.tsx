@@ -69,7 +69,7 @@ export default function PortfolioHeader() {
         </Link>
 
         <nav aria-label="Primary navigation" id="primary-navigation">
-          <Link prefetch={true} href="/#work" aria-current={pathname === "/" && activeSection === "work" ? "location" : undefined} onClick={() => setNavOpen(false)}>Work</Link>
+          <Link prefetch={true} href="/#work" aria-current={((pathname === "/" && activeSection === "work") || pathname.startsWith("/work/")) ? "location" : undefined} onClick={() => setNavOpen(false)}>Work</Link>
           <Link prefetch={true} href="/#contact" aria-current={pathname === "/" && activeSection === "contact" ? "location" : undefined} onClick={() => setNavOpen(false)}>Contact</Link>
           <Link prefetch={true} href="/resume/" aria-current={pathname === "/resume" ? "page" : undefined} onClick={() => setNavOpen(false)}>Resume</Link>
           <Link prefetch={true} href="/about/" aria-current={pathname === "/about" ? "page" : undefined} onClick={() => setNavOpen(false)}>About</Link>
